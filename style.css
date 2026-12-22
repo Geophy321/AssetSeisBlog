@@ -1187,3 +1187,32 @@ header b a{display:flex;align-items:center}
 .foot b+p{margin-top:8px}
 
 #siteLogo,.flogo,.logo{overflow:visible}
+
+/* Newspaper layout for every post */
+body:has(.art) { background: #fff; }
+.art { max-width: none !important; border-top: 5px solid #c9ced0; padding-top: 28px; columns: 3 290px; column-gap: 30px; color: #10294b; font: 17px/1.42 'Source Serif 4', Georgia, serif; text-align: justify; hyphens: auto; hyphenate-limit-chars: 6 3 3; }
+.art h1 { column-span: all; font: 400 clamp(36px, 5.1vw, 59px)/1.08 'Source Serif 4', Georgia, serif; letter-spacing: -0.022em; text-align: center; hyphens: none; margin: 0 0 10px; color: inherit; }
+.art .date { column-span: all; text-align: center; margin: 0 0 40px; }
+.art p { margin: 0; max-width: none; text-indent: 1.2em; orphans: 2; widows: 2; text-align: inherit; font-size: inherit; line-height: inherit; }
+.art .date + p, .art h2 + p, .art blockquote + p, .art p:has(img), .art > p:last-child { text-indent: 0; }
+.art h2 { font: 600 20px/1.2 'Source Serif 4', Georgia, serif; text-align: left; hyphens: none; margin: 15px 0 4px; break-after: avoid; color: inherit; }
+.art a { text-decoration-color: #e8603c; }
+.art ul, .art ol { margin: 4px 0 8px; padding-left: 1.1em; max-width: none; }
+.art li { margin-bottom: 5px; break-inside: avoid; }
+.art li::marker { color: #e8603c; }
+.art img { display: block; margin: 8px auto; }
+.art blockquote { column-span: all; margin: 26px 0; padding-top: 22px; border-top: 1px solid #c9ced0; text-align: center; hyphens: none; font-weight: 600; font-size: clamp(25px, 2.6vw, 30px); line-height: 1.18; text-wrap: balance; }
+.art blockquote::after { content: ''; display: block; width: 110px; height: 4px; background: #e8603c; margin: 16px auto 0; }
+.art blockquote + h2 { margin-top: 0; }
+.art iframe, .art object, .art embed, .art > p:last-child { column-span: all; }
+.art > p:last-child { margin-top: 28px; }
+@media (max-width: 640px) {
+  .art { columns: 1; font-size: 18px; line-height: 1.6; text-align: start; hyphens: none; }
+  .art h1, .art .date { text-align: left; }
+  .art p { text-indent: 0; margin-bottom: 0.9em; }
+  .art h2 { font-size: 24px; margin: 28px 0 8px; padding-top: 18px; border-top: 1px solid #c9ced0; }
+  .art blockquote + h2 { border: 0; padding: 0; }
+}
+
+/* No watermark */
+.wmk { display: none !important; }
