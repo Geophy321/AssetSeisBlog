@@ -1,0 +1,25 @@
+ASSETSEIS BLOG  -  blog.assetseis.net
+
+Two folders
+  AssetSeisBlog-upload/   what goes on GitHub (already built: index.html, posts/, style.css, og-image.png, CNAME)
+  AssetSeisBlog-writer/   stays on your PC: write posts here, then build
+
+1. FIRST UPLOAD
+   github.com > New repository > AssetSeisBlog > Public.
+   Upload everything INSIDE AssetSeisBlog-upload (top level, including CNAME) > Commit.
+   Settings > Pages > Deploy from a branch > main / (root). Custom domain: blog.assetseis.net > Save.
+2. DNS (GoDaddy > DNS > Lägg till ny post)
+   Type CNAME | Name blog | Value geophy321.github.io | TTL 1 timme
+3. When the DNS check is green: tick "Enforce HTTPS". Open https://blog.assetseis.net
+
+WRITE A NEW POST
+   a. In AssetSeisBlog-writer/posts copy ../new-post-template.md to a new name, e.g. dams-and-noise.md
+   b. Fill in title, date, summary, then the text. Put pictures in posts/images and use ![text](images/file.png)
+   c. cd AssetSeisBlog-writer && python3 build.py
+   d. Upload the changed files from AssetSeisBlog-upload to the GitHub repo (index.html, posts/, images/) > Commit.
+
+PUBLISH A PDF AS A POST
+   a. Put the PDF in AssetSeisBlog-writer/posts/files/
+   b. Copy new-pdf-post-template.md into posts/, set title, date, summary and  pdf: yourfile.pdf
+   c. python3 build.py, then upload index.html, posts/ and files/ from AssetSeisBlog-upload to GitHub.
+   GitHub allows files up to 100 MB; keep PDFs small (under 10 MB) so the page loads fast.
