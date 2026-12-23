@@ -1223,3 +1223,10 @@ body:has(.art) { background: #fff; }
 
 /* Longer quotes: smaller type, limited width */
 .art blockquote { font-size: clamp(21px, 2vw, 25px); line-height: 1.3; padding-inline: max(0px, (100% - 860px) / 2); }
+
+/* Heading on the same line as its paragraph */
+.art .runin { margin-top: 0.9em; }
+.art .runin h2, .art .runin p { display: inline; }
+.art .runin h2 { font-size: inherit; line-height: inherit; font-weight: 700; margin: 0; padding: 0; border: 0; }
+.art blockquote + .runin { margin-top: 0; }
+@media (max-width: 640px) { .art .runin { margin: 1.4em 0 0.9em; } }
