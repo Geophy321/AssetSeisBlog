@@ -89,6 +89,19 @@
 <text font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="15.5" letter-spacing=".6" fill="#0e2a47" text-anchor="middle"><textPath href="#m-base" startOffset="50%">NEAR-SURFACE GEOPHYSICS · AI · SUBSIDENCE · INFRASTRUCTURE</textPath></text>
 </svg></a></b>
 <nav class="pub-nav" aria-label="Main"><a href="./">Blog</a><a href="https://home.assetseis.net">AssetSeis home</a><a class="btn" href="mailto:yawar.pgn@gmail.com?subject=AssetSeis%20access%20request">Request access</a></nav></div></header>
-<main><section class="band"><div class="in"><div class="post-list"><h1>Blog</h1><article><div class="cat">TUTORIAL</div><h2><a href="posts/comments-by-email.html">How to Add Reader Comments You Approve by Email</a></h2><div class="date">2026-12-24</div><p>A free comment section for a static blog. Every comment comes to your email first, with Approve, Edit and Reject buttons.</p></article><article><h2><a href="posts/welcome.html">Welcome to the AssetSeis blog</a></h2><div class="date">2026-12-22</div><p>What this blog is for and what to expect.</p></article><article><h2><a href="posts/asset-seismology-in-agu26.html">Asset Seismology in AGU26</a></h2><div class="date">2026-12-22</div><p>What near-surface geophysicists brought to AGU26, where dams, mines and bridges fit in, and a definition of asset seismology.</p></article></div></div></section></main>
+<main><section class="band"><div class="in"><div class="post-list"><h1>Blog</h1><p><a href="write.html">Write for this blog</a></p><article><div class="cat">TUTORIAL</div><h2><a href="posts/comments-by-email.html">How to Add Reader Comments You Approve by Email</a></h2><div class="date">2026-12-24</div><p>A free comment section for a static blog. Every comment comes to your email first, with Approve, Edit and Reject buttons.</p></article><article><h2><a href="posts/welcome.html">Welcome to the AssetSeis blog</a></h2><div class="date">2026-12-22</div><p>What this blog is for and what to expect.</p></article><article><h2><a href="posts/asset-seismology-in-agu26.html">Asset Seismology in AGU26</a></h2><div class="date">2026-12-22</div><p>What near-surface geophysicists brought to AGU26, where dams, mines and bridges fit in, and a definition of asset seismology.</p></article></div></div></section></main>
 <footer class="band"><div class="in foot"><div><p class="small">© 2026 Yawar Hussain. All rights reserved. <a href="https://home.assetseis.net">AssetSeis</a></p></div></div></footer>
-</body></html>
+<script>
+fetch('https://script.google.com/macros/s/AKfycbxhChDqQHXNkPGvsH-ovwM21zRtY3IKa7hik-2Aq6u8gXRhz7JTd8mweeu5U88k4yqmjw/exec?articles=1').then(r => r.json()).then(all => {
+  const top = document.querySelector('.post-list article');
+  for (const a of all) {
+    const box = document.createElement('article');
+    box.innerHTML = '<div class="cat">GUEST POST</div><h2><a></a></h2><div class="date"></div><p></p>';
+    const link = box.querySelector('a');
+    link.href = 'guest.html?a=' + encodeURIComponent(a.slug); link.textContent = a.title;
+    box.querySelector('.date').textContent = a.date + ', by ' + a.name;
+    box.querySelector('p').textContent = a.summary;
+    top.before(box);
+  }
+}).catch(() => {});
+</script></body></html>
