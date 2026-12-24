@@ -135,30 +135,32 @@
 <p><b>Dr. Yawar Hussain</b> is a near-surface geophysicist in Sweden and the creator of AssetSeis.</p>
 <p class="fineprint">This report covers abstracts and titles that could be found publicly, not the whole AGU26 program. Four abstracts were read in part (EP11C-2252, GC24C-05, the arsenic study and the Hatay tool); the others are described from their titles, or from news coverage for the Alpine Fault and a related paper for S31A-01. Topics not mentioned here may still have been presented. Sources: <a href="https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Search/0">AGU26 program</a>, <a href="https://eos.org/articles/deep-imaging-reveals-alpine-faults-internal-structure">Eos</a>, <a href="https://geodynamics.org/events/details/393/abstracts">Geodynamics</a>, <a href="https://cascadiaquakes.org/2026/10/21/crescent-agu-2026/">CRESCENT</a>, <a href="https://kygs.uky.edu/news/agu2026">Kentucky Geological Survey</a>, <a href="https://www.waveslab.org/news/waves-lab-at-the-agu-fall-meeting-2026">WAVES Lab</a>, <a href="https://www.dri.edu/event/agu26/">DRI</a>, <a href="https://oceanobservatories.org/2026/12/connect-with-ooi-at-agu-2026/">OOI</a>, <a href="https://ngf.earthscope.org/events/2026-agu-fall-meeting">EarthScope</a>, <a href="https://www.egu26.eu/session/55744">EGU26</a>. AI agents were used to research and assess the AGU program, using specific keywords, and they can make mistakes.</p><p><a href="../">All posts</a></p></article>
 <section id="comments" class="cm"><h2>Comments</h2>
-<p>No comments yet. Be the first to write.</p>
+<div class="list"></div>
 <details><summary>Add a comment or suggestion</summary>
-<form action="https://api.web3forms.com/submit" method="POST">
-<input type="hidden" name="access_key" value="aa38f590-a219-406c-8c85-a63f6cd1094b">
-<input type="hidden" name="subject" value="New blog comment: Asset Seismology in AGU26">
-<input type="hidden" name="from_name" value="AssetSeis blog">
-<input type="hidden" name="post" value="https://blog.assetseis.net/posts/asset-seismology-in-agu26.html">
-<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+<form>
+<input type="hidden" name="post" value="asset-seismology-in-agu26">
+<input name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label>Name (shown with your comment)<input name="name" required maxlength="80" autocomplete="name"></label>
 <label>Email (never published)<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
-<label>Comment<textarea name="message" required maxlength="3000" rows="6"></textarea></label>
-<p class="small">Your comment is sent to Dr. Yawar Hussain by email through the form service Web3Forms. It appears here with your name only after he approves it, and it may be edited for length or clarity. Your email is used only to contact you about the comment. To have a comment removed, write to <a href="mailto:yawar.pgn@gmail.com">yawar.pgn@gmail.com</a>.</p>
+<label>Comment<textarea name="text" required maxlength="3000" rows="6"></textarea></label>
+<p class="small">Your comment goes to Dr. Yawar Hussain by email and is stored in his Google account. It appears here with your name only after he approves it, and it may be edited for length or clarity. Your email is used only to contact you about the comment. To have a comment removed, write to <a href="mailto:yawar.pgn@gmail.com">yawar.pgn@gmail.com</a>.</p>
 <button type="submit">Send comment</button>
 <p class="msg" role="status"></p>
 </form></details></section>
 <script>
 (() => {
-  const f = document.querySelector('#comments form'), m = f.querySelector('.msg'), b = f.querySelector('button');
+  const url = 'https://script.google.com/macros/s/AKfycbxhChDqQHXNkPGvsH-ovwM21zRtY3IKa7hik-2Aq6u8gXRhz7JTd8mweeu5U88k4yqmjw/exec', c = document.getElementById('comments'), f = c.querySelector('form'), m = c.querySelector('.msg'), b = c.querySelector('button'), list = c.querySelector('.list');
+  const add = (tag, text, to) => { const e = document.createElement(tag); e.textContent = text; to.append(e); return e; };
+  fetch(url + '?post=' + f.post.value).then(r => r.json()).then(all => {
+    if (!all.length) add('p', 'No comments yet. Be the first to write.', list);
+    for (const x of all) { const a = add('article', '', list); add('b', x.name, a); add('span', x.date, a).className = 'date'; add('p', x.text, a); }
+  }).catch(() => add('p', 'Comments could not be loaded right now.', list));
   f.addEventListener('submit', async e => {
     e.preventDefault();
     b.disabled = true; m.textContent = 'Sending...';
     try {
-      const r = await fetch(f.action, {method: 'POST', headers: {Accept: 'application/json'}, body: new FormData(f)});
-      if (!r.ok) throw 0;
+      const r = await fetch(url, {method: 'POST', body: new URLSearchParams(new FormData(f))});
+      if (!(await r.json()).ok) throw 0;
       f.reset(); m.textContent = 'Thank you. Your comment was sent and will appear after approval.';
     } catch { m.textContent = 'Sorry, it was not sent. Please try again, or write to yawar.pgn@gmail.com.'; }
     b.disabled = false;

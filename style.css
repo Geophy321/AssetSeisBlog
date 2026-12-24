@@ -1246,3 +1246,5 @@ body:has(.art) { background: #fff; }
 .cm label input, .cm textarea { display: block; box-sizing: border-box; width: 100%; margin-top: 4px; padding: 10px; font: 17px 'Source Sans 3', sans-serif; color: #10294b; background: #fff; border: 1px solid #7d8a8d; border-radius: 6px; }
 .cm .small { font-size: 14px; line-height: 1.45; margin: 12px 0 0; }
 .cm .msg { font-weight: 600; min-height: 1.5em; margin: 10px 0 0; }
+.cm article p { white-space: pre-line; }
+.cm .date { margin-left: 10px; }

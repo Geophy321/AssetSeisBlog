@@ -96,30 +96,32 @@
 <ul><li>Short explanations of how each method works and what it cannot see</li><li>Notes on new tools added to AssetSeis</li><li>Questions people ask, and honest answers</li></ul>
 <div class="runin"><h2>How to follow:</h2> <p>Write to <a href="mailto:yawar.pgn@gmail.com">yawar.pgn@gmail.com</a> to ask a question or to request access to the tools.</p></div><p><a href="../">All posts</a></p></article>
 <section id="comments" class="cm"><h2>Comments</h2>
-<p>No comments yet. Be the first to write.</p>
+<div class="list"></div>
 <details><summary>Add a comment or suggestion</summary>
-<form action="https://api.web3forms.com/submit" method="POST">
-<input type="hidden" name="access_key" value="aa38f590-a219-406c-8c85-a63f6cd1094b">
-<input type="hidden" name="subject" value="New blog comment: Welcome to the AssetSeis blog">
-<input type="hidden" name="from_name" value="AssetSeis blog">
-<input type="hidden" name="post" value="https://blog.assetseis.net/posts/welcome.html">
-<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+<form>
+<input type="hidden" name="post" value="welcome">
+<input name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label>Name (shown with your comment)<input name="name" required maxlength="80" autocomplete="name"></label>
 <label>Email (never published)<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
-<label>Comment<textarea name="message" required maxlength="3000" rows="6"></textarea></label>
-<p class="small">Your comment is sent to Dr. Yawar Hussain by email through the form service Web3Forms. It appears here with your name only after he approves it, and it may be edited for length or clarity. Your email is used only to contact you about the comment. To have a comment removed, write to <a href="mailto:yawar.pgn@gmail.com">yawar.pgn@gmail.com</a>.</p>
+<label>Comment<textarea name="text" required maxlength="3000" rows="6"></textarea></label>
+<p class="small">Your comment goes to Dr. Yawar Hussain by email and is stored in his Google account. It appears here with your name only after he approves it, and it may be edited for length or clarity. Your email is used only to contact you about the comment. To have a comment removed, write to <a href="mailto:yawar.pgn@gmail.com">yawar.pgn@gmail.com</a>.</p>
 <button type="submit">Send comment</button>
 <p class="msg" role="status"></p>
 </form></details></section>
 <script>
 (() => {
-  const f = document.querySelector('#comments form'), m = f.querySelector('.msg'), b = f.querySelector('button');
+  const url = 'https://script.google.com/macros/s/AKfycbxhChDqQHXNkPGvsH-ovwM21zRtY3IKa7hik-2Aq6u8gXRhz7JTd8mweeu5U88k4yqmjw/exec', c = document.getElementById('comments'), f = c.querySelector('form'), m = c.querySelector('.msg'), b = c.querySelector('button'), list = c.querySelector('.list');
+  const add = (tag, text, to) => { const e = document.createElement(tag); e.textContent = text; to.append(e); return e; };
+  fetch(url + '?post=' + f.post.value).then(r => r.json()).then(all => {
+    if (!all.length) add('p', 'No comments yet. Be the first to write.', list);
+    for (const x of all) { const a = add('article', '', list); add('b', x.name, a); add('span', x.date, a).className = 'date'; add('p', x.text, a); }
+  }).catch(() => add('p', 'Comments could not be loaded right now.', list));
   f.addEventListener('submit', async e => {
     e.preventDefault();
     b.disabled = true; m.textContent = 'Sending...';
     try {
-      const r = await fetch(f.action, {method: 'POST', headers: {Accept: 'application/json'}, body: new FormData(f)});
-      if (!r.ok) throw 0;
+      const r = await fetch(url, {method: 'POST', body: new URLSearchParams(new FormData(f))});
+      if (!(await r.json()).ok) throw 0;
       f.reset(); m.textContent = 'Thank you. Your comment was sent and will appear after approval.';
     } catch { m.textContent = 'Sorry, it was not sent. Please try again, or write to yawar.pgn@gmail.com.'; }
     b.disabled = false;
