@@ -1,0 +1,45 @@
+<!-- Comments sent to your email by Web3Forms. Replace YOUR-ACCESS-KEY, YOUR NAME and YOUR-EMAIL. -->
+<style>
+.cm { max-width: 720px; margin: 44px auto 0; padding-top: 20px; border-top: 4px solid #ccc; }
+.cm article { border-bottom: 1px solid #ccc; padding: 12px 0; overflow-wrap: anywhere; }
+.cm article p { margin: 6px 0 0; white-space: pre-line; }
+.cm .date { margin-left: 10px; }
+.cm summary, .cm button { display: inline-block; cursor: pointer; background: #10294b; color: #fff; border: 0; border-radius: 6px; padding: 11px 18px; font: inherit; margin-top: 14px; }
+.cm label { display: block; margin-top: 14px; }
+.cm label input, .cm textarea { display: block; box-sizing: border-box; width: 100%; margin-top: 4px; padding: 10px; font: inherit; }
+.cm .small { font-size: 14px; }
+</style>
+<section id="comments" class="cm"><h2>Comments</h2>
+<!-- To publish a comment, copy these lines below this note, in that post only, and fill them in:
+<article><b>Name</b><span class="date">2026-12-24</span><p>Text of the comment</p></article>
+-->
+<details><summary>Add a comment or suggestion</summary>
+<form action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="YOUR-ACCESS-KEY">
+<input type="hidden" name="subject" value="New blog comment">
+<input type="hidden" name="post">
+<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Name (shown with your comment)<input name="name" required maxlength="80" autocomplete="name"></label>
+<label>Email (never published)<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+<label>Comment<textarea name="message" required maxlength="3000" rows="6"></textarea></label>
+<p class="small">Your comment is sent to YOUR NAME by email through the form service Web3Forms. It appears here with your name only after approval, and it may be edited for length or clarity. Your email is used only to contact you about the comment. To have a comment removed, write to <a href="mailto:YOUR-EMAIL">YOUR-EMAIL</a>.</p>
+<button type="submit">Send comment</button>
+<p class="msg" role="status"></p>
+</form></details></section>
+<script>
+(() => {
+  const f = document.querySelector('#comments form'), m = f.querySelector('.msg'), b = f.querySelector('button');
+  f.elements.post.value = location.href.split('#')[0]; // tells you which post the comment is for
+  f.elements.subject.value = 'New blog comment: ' + document.title;
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    b.disabled = true; m.textContent = 'Sending...';
+    try {
+      const r = await fetch(f.action, {method: 'POST', headers: {Accept: 'application/json'}, body: new FormData(f)});
+      if (!r.ok) throw 0;
+      f.reset(); m.textContent = 'Thank you. Your comment was sent and will appear after approval.';
+    } catch { m.textContent = 'Sorry, it was not sent. Please try again, or write to YOUR-EMAIL.'; }
+    b.disabled = false;
+  });
+})();
+</script>

@@ -1,0 +1,46 @@
+<!-- Comments approved by email. Replace YOUR-URL, YOUR NAME and YOUR-EMAIL. -->
+<style>
+.cm { max-width: 720px; margin: 44px auto 0; padding-top: 20px; border-top: 4px solid #ccc; }
+.cm article { border-bottom: 1px solid #ccc; padding: 12px 0; overflow-wrap: anywhere; }
+.cm article p { margin: 6px 0 0; white-space: pre-line; }
+.cm .date { margin-left: 10px; }
+.cm summary, .cm button { display: inline-block; cursor: pointer; background: #10294b; color: #fff; border: 0; border-radius: 6px; padding: 11px 18px; font: inherit; margin-top: 14px; }
+.cm label { display: block; margin-top: 14px; }
+.cm label input, .cm textarea { display: block; box-sizing: border-box; width: 100%; margin-top: 4px; padding: 10px; font: inherit; }
+.cm .small { font-size: 14px; }
+</style>
+<section id="comments" class="cm"><h2>Comments</h2>
+<div class="list"></div>
+<details><summary>Add a comment or suggestion</summary>
+<form>
+<input type="hidden" name="post">
+<input name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Name (shown with your comment)<input name="name" required maxlength="80" autocomplete="name"></label>
+<label>Email (never published)<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+<label>Comment<textarea name="text" required maxlength="3000" rows="6"></textarea></label>
+<p class="small">Your comment goes to YOUR NAME by email and is stored in a Google account. It appears here with your name only after approval, and it may be edited for length or clarity. Your email is used only to contact you about the comment. To have a comment removed, write to <a href="mailto:YOUR-EMAIL">YOUR-EMAIL</a>.</p>
+<button type="submit">Send comment</button>
+<p class="msg" role="status"></p>
+</form></details></section>
+<script>
+(() => {
+  const url = 'YOUR-URL', c = document.getElementById('comments'), f = c.querySelector('form'), m = c.querySelector('.msg'), b = c.querySelector('button'), list = c.querySelector('.list');
+  // the post name from the page address: /posts/my-post.html becomes my-post
+  f.post.value = (location.pathname.replace(/\.html?$/, '').split('/').filter(Boolean).pop() || 'home').toLowerCase().replace(/[^a-z0-9-]+/g, '-').slice(0, 80);
+  const add = (tag, text, to) => { const e = document.createElement(tag); e.textContent = text; to.append(e); return e; };
+  fetch(url + '?post=' + f.post.value).then(r => r.json()).then(all => {
+    if (!all.length) add('p', 'No comments yet. Be the first to write.', list);
+    for (const x of all) { const a = add('article', '', list); add('b', x.name, a); add('span', x.date, a).className = 'date'; add('p', x.text, a); }
+  }).catch(() => add('p', 'Comments could not be loaded right now.', list));
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    b.disabled = true; m.textContent = 'Sending...';
+    try {
+      const r = await fetch(url, {method: 'POST', body: new URLSearchParams(new FormData(f))});
+      if (!(await r.json()).ok) throw 0;
+      f.reset(); m.textContent = 'Thank you. Your comment was sent and will appear after approval.';
+    } catch { m.textContent = 'Sorry, it was not sent. Please try again, or write to YOUR-EMAIL.'; }
+    b.disabled = false;
+  });
+})();
+</script>

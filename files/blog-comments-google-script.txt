@@ -1,0 +1,94 @@
+/** @OnlyCurrentDoc  Blog comments: saves each comment here and emails you Approve / Edit / Reject buttons. */
+const MAIL = 'you@example.com';                // where the comments are sent
+const BLOG = 'https://blog.example.com/posts/'; // address of your posts, without the post name
+const NAME = 'My blog';                        // sender name in your inbox
+const ZONE = 'Europe/Stockholm';               // your time zone
+
+// columns: secret, status, post, date, name, email, text
+const sheet = () => SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+const rows = () => sheet().getDataRange().getValues().map(r => r.map(v => String(v).replace(/^'/, '')));
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const plain = s => "'" + s; // the apostrophe makes Sheets store text, never a formula
+
+// A reader sends a comment
+function doPost(e) {
+  const p = e.parameter, clean = (s, n) => String(s || '').trim().slice(0, n);
+  const post = clean(p.post, 80), name = clean(p.name, 80), email = clean(p.email, 120), text = clean(p.text, 3000);
+  if (p.website) return json({ok: true}); // hidden field: only robots fill it in
+  if (!/^[a-z0-9-]+$/.test(post) || !name || !text || !/^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/.test(email)) return json({ok: false});
+  const lock = LockService.getScriptLock(), cache = CacheService.getScriptCache();
+  lock.waitLock(20000);
+  const secret = Utilities.getUuid();
+  try {
+    const n = Number(cache.get('count') || 0);
+    if (n >= 20) return json({ok: false}); // too many at once: probably spam
+    cache.put('count', String(n + 1), 3600);
+    const date = Utilities.formatDate(new Date(), ZONE, 'yyyy-MM-dd');
+    sheet().appendRow([secret, 'waiting', post, date, name, email, text].map(plain));
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
+  const link = a => ScriptApp.getService().getUrl() + '?t=' + secret + '&a=' + a;
+  const button = (a, label, color) => `<a href="${link(a)}" style="display:inline-block;background:${color};color:#fff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:6px;margin:0 8px 8px 0">${label}</a>`;
+  MailApp.sendEmail({
+    to: MAIL, replyTo: email, name: NAME, subject: 'New blog comment from ' + name.replace(/\s+/g, ' '),
+    htmlBody: `<p><b>${esc(name)}</b> (${esc(email)}) wrote on <a href="${BLOG + post}.html">${post}</a>:</p>
+      <blockquote style="border-left:4px solid #c9ced0;margin:0 0 20px;padding:4px 14px">${esc(text).replace(/\n/g, '<br>')}</blockquote>
+      <p>${button('approve', 'Approve', '#14868c')}${button('edit', 'Edit', '#10294b')}${button('reject', 'Reject', '#c0392b')}</p>
+      <p style="color:#657176">Reject also removes the comment later, after you approved it. Reply to this email to write to ${esc(name)}.</p>`
+  });
+  return json({ok: true});
+}
+
+// The blog asks for approved comments, or you clicked a button in the email
+function doGet(e) {
+  const p = e.parameter;
+  if (!p.t) return json(rows().filter(r => r[1] === 'approved' && r[2] === p.post).map(r => ({name: r[4], date: r[3], text: r[6]})));
+  const r = rows().find(r => r[0] === p.t);
+  const data = JSON.stringify(r ? {t: p.t, a: p.a, name: r[4], text: r[6]} : null).replace(/</g, '\\u003c');
+  return HtmlService.createHtmlOutput(PAGE.replace('DATA', () => data)).setTitle('Blog comment').addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+// Runs when you click a button. Only someone with the secret from your email can do this.
+function act(t, action, name, text) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const i = rows().findIndex(r => r[0] === t);
+    if (!t || i < 0) return 'This comment was already removed.';
+    if (action === 'reject') { sheet().getRange(i + 1, 1, 1, 7).clearContent(); return 'Rejected. The comment is deleted and is not on your blog.'; }
+    if (action === 'save') {
+      if (!String(name).trim() || !String(text).trim()) return 'Name and comment cannot be empty.';
+      sheet().getRange(i + 1, 5).setValue(plain(String(name).trim()));
+      sheet().getRange(i + 1, 7).setValue(plain(String(text).trim()));
+    } else if (action !== 'approve') return 'Unknown action.';
+    sheet().getRange(i + 1, 2).setValue(plain('approved'));
+    return 'Published. The comment is now on your blog.';
+  } finally { lock.releaseLock(); }
+}
+
+const json = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+
+const PAGE = `<!doctype html><style>body{font:18px/1.5 Arial,sans-serif;color:#10294b;max-width:620px;margin:30px auto;padding:0 16px}input,textarea{display:block;box-sizing:border-box;width:100%;font:inherit;padding:10px;margin:4px 0 16px;border:1px solid #7d8a8d;border-radius:6px}button{font:bold 17px Arial;color:#fff;border:0;border-radius:6px;padding:12px 22px;margin-right:8px;cursor:pointer}</style>
+<h2 id="m">One moment...</h2>
+<div id="f" hidden><label>Name<input id="n"></label><label>Comment<textarea id="c" rows="9"></textarea></label>
+<button id="s" style="background:#14868c">Save and publish</button><button id="r" style="background:#c0392b">Reject</button></div>
+<script>
+const d = DATA, $ = id => document.getElementById(id);
+const run = (a, n, c) => { $('m').textContent = 'One moment...'; google.script.run.withSuccessHandler(x => $('m').textContent = x).withFailureHandler(() => $('m').textContent = 'Something went wrong. Please click the button in the email again.').act(d.t, a, n, c); };
+if (!d) $('m').textContent = 'This comment was already removed.';
+else {
+  $('n').value = d.name; $('c').value = d.text;
+  $('s').onclick = () => run('save', $('n').value, $('c').value);
+  $('r').onclick = () => { $('f').hidden = true; run('reject'); };
+  if (d.a === 'approve' || d.a === 'reject') run(d.a);
+  if (d.a !== 'reject') $('f').hidden = false;
+  if (d.a === 'edit') $('m').textContent = 'Edit the comment';
+}
+</script>`;
+
+// Run this once in the editor to give the permissions
+function allowAccess() {
+  ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL);
+  sheet().getName();
+  console.log('ALL PERMISSIONS OK');
+}

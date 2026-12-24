@@ -1248,3 +1248,8 @@ body:has(.art) { background: #fff; }
 .cm .msg { font-weight: 600; min-height: 1.5em; margin: 10px 0 0; }
 .cm article p { white-space: pre-line; }
 .cm .date { margin-left: 10px; }
+
+/* Category label */
+.cat { font: 700 15px/1.2 'Source Sans 3', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #b8401f; margin: 0 0 6px; }
+.art .cat { column-span: all; text-align: center; }
+@media (max-width: 640px) { .art .cat { text-align: left; } }
