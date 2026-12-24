@@ -1230,3 +1230,19 @@ body:has(.art) { background: #fff; }
 .art .runin h2 { font-size: inherit; line-height: inherit; font-weight: 700; margin: 0; padding: 0; border: 0; }
 .art blockquote + .runin { margin-top: 0; }
 @media (max-width: 640px) { .art .runin { margin: 1.4em 0 0.9em; } }
+
+/* Comments under posts */
+.cm { max-width: 720px; margin: 44px auto 0; padding-top: 20px; border-top: 5px solid #c9ced0; color: #10294b; }
+.cm h2 { font: 400 32px/1.2 'Source Serif 4', Georgia, serif; margin: 0 0 12px; }
+.cm article { border-bottom: 1px solid #c9ced0; padding: 12px 0; overflow-wrap: anywhere; }
+.cm article p { margin: 6px 0 0; }
+.cm .date { margin-left: 6px; }
+.cm summary, .cm button { display: inline-block; cursor: pointer; background: #10294b; color: #fff; border: 0; border-radius: 6px; padding: 11px 18px; font: 600 17px 'Source Sans 3', sans-serif; margin-top: 14px; }
+.cm summary { list-style: none; }
+.cm summary::-webkit-details-marker { display: none; }
+.cm summary:focus-visible, .cm button:focus-visible { outline: 3px solid #e8603c; outline-offset: 2px; }
+.cm button:disabled { opacity: .6; }
+.cm label { display: block; margin-top: 14px; font-weight: 600; }
+.cm label input, .cm textarea { display: block; box-sizing: border-box; width: 100%; margin-top: 4px; padding: 10px; font: 17px 'Source Sans 3', sans-serif; color: #10294b; background: #fff; border: 1px solid #7d8a8d; border-radius: 6px; }
+.cm .small { font-size: 14px; line-height: 1.45; margin: 12px 0 0; }
+.cm .msg { font-weight: 600; min-height: 1.5em; margin: 10px 0 0; }
