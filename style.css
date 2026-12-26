@@ -1329,3 +1329,9 @@ header .in .pub-nav a.btn { display: inline-flex; align-items: center; font-size
 .art p:has(> img) { column-span: all; text-indent: 0; margin: 0 0 10px; }
 .art p:has(> img) img { width: 100%; height: auto; margin: 0; }
 .art p:has(> img) + p.fineprint { border-top: 0; padding-top: 0; margin: 0 0 26px; text-align: center; }
+/* Logo watermark */
+.lead .pic .name { display: none; }
+.call { position: relative; isolation: isolate; min-height: 150px; box-sizing: border-box; }
+.call::before { content: ""; position: absolute; inset: 8px 0; z-index: -1; pointer-events: none; background: url(images/logo-round.webp) 74% 50% / contain no-repeat; opacity: .38; }
+@media (max-width: 640px) { .call::before { inset: auto 14px 12px auto; width: 104px; height: 114px; } }
+/* end logo watermark */
