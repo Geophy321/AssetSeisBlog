@@ -1330,11 +1330,12 @@ header .in .pub-nav a.btn { display: inline-flex; align-items: center; font-size
 .art p:has(> img) img { width: 100%; height: auto; margin: 0; }
 .art p:has(> img) + p.fineprint { border-top: 0; padding-top: 0; margin: 0 0 26px; text-align: center; }
 /* Earlier posts as a pile of newspapers. Tiny text is decoration, sized in cqw so it scales with the paper */
-.post-list .grid .side { align-self: start; }
-.post-list .grid .side article { border-top: 0; padding-top: 6px; }
-.side .call { flex-direction: column; align-items: flex-start; margin-top: 4px; }
+.post-list .grid .lead { grid-column: 1 / -1; border-right: 0; padding-right: 0; }
+.post-list .grid.rest { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; border-top: 1px solid #c9ced0; padding-top: 24px; }
+.post-list .rest article { border-top: 0; padding-top: 6px; }
+.rest .call { margin-top: 0; }
 .earlier { font: 400 clamp(28px, 3.4vw, 40px)/1.1 'Source Serif 4', Georgia, serif; letter-spacing: -.02em; color: #10294b; border-top: 1px solid #c9ced0; padding-top: 24px; margin: 30px 0 0; }
-.pile { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1120px; margin: 0 auto; padding: 46px 20px 60px; }
+.pile { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1120px; margin: 0 auto; padding: 46px 20px 92px; }
 .pile .paper { --r: -5deg; --c: #1f3f9e; --a: #b3261e; --s: #d3d8ee; container-type: inline-size; position: relative; display: block; width: 110%; aspect-ratio: 5/4; color: #1b1b1b; text-decoration: none; transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r)); transition: transform .35s cubic-bezier(.2, .8, .3, 1); }
 .pile .paper:nth-child(even) { margin-left: -6%; margin-top: 9%; }
 .pile .paper:nth-child(n+3) { margin-top: -7%; }
@@ -1366,8 +1367,8 @@ header .in .pub-nav a.btn { display: inline-flex; align-items: center; font-size
 .go { position: absolute; right: 3.4cqw; bottom: 3cqw; background: #10294b; color: #fff; border-radius: 6px; padding: 8px 14px; font: 600 15px/1.2 'Source Sans 3', sans-serif; opacity: 0; transition: opacity .2s; }
 .up .go { opacity: 1; }
 .pile .paper:focus-visible { outline: 3px solid #e8603c; outline-offset: 4px; }
-@media (max-width: 1000px) {
-  .post-list .grid .side { grid-column: 1 / -1; border-top: 1px solid #c9ced0; padding-top: 14px; }
+@media (max-width: 800px) {
+  .post-list .grid.rest { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   .pile { grid-template-columns: minmax(0, 1fr); padding: 30px 6px 40px; }
