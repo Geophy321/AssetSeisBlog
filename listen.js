@@ -16,7 +16,7 @@
   }).flatMap(e => (e.textContent.replace(/\s+/g, ' ').trim().match(/.+?(?:[.!?]["')\u201d\u2019]*(?= )|$)/g) || [])
     .map(t => ({e, t: t.trim()})).filter(x => x.t)); // one sentence at a time: long texts are cut off by some browsers
   const show = () => {
-    play.textContent = on ? 'Pause' : at ? 'Continue' : 'Listen to this article';
+    play.textContent = on ? 'Pause' : at ? 'Continue' : 'Listen';
     play.setAttribute('aria-pressed', on); stop.hidden = !on && !at;
     art.querySelector('.reading')?.classList.remove('reading');
     if (on || at) parts[at]?.e.classList.add('reading');
