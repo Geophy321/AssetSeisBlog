@@ -1380,11 +1380,3 @@ header .in .pub-nav a.btn { display: inline-flex; align-items: center; font-size
   .pile .paper:nth-child(4n+4) { --r: -3.5deg; }
   .pile .paper.up { transform: scale(1.04); }
 }
-
-/* Listen button */
-.art .listen { column-span: all; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin: 4px 0 20px; font: 16px/1.3 'Source Sans 3', sans-serif; }
-.listen button { min-height: 44px; padding: 0 20px; border: 1.5px solid #10294b; border-radius: 8px; background: #10294b; color: #fff; font: 600 16px/1 'Source Sans 3', sans-serif; cursor: pointer; }
-.listen button + button { background: #fff; color: #10294b; }
-.listen button:focus-visible { outline: 3px solid #e8603c; outline-offset: 2px; }
-.art .reading { background: #fdeecb; box-shadow: 0 0 0 4px #fdeecb; border-radius: 2px; }
-@media (max-width: 640px) { .art .listen { justify-content: flex-start; } }
